@@ -1,0 +1,11 @@
+Now that you have seen the Front-End demonstration, I will use my remaining two minutes to show you the powerful backend architecture that drives this AI. 
+
+First, here is the raw dataset I collected. Shown here in the CSV file, this contains over four-thousand scraped motorcycle listings with their exact specifications like Brand, Year, Engine CC, and Price. This is the precise data the AI uses to understand the Sri Lankan market.
+
+Next, this is the train model Python script. This is the core intelligence. You can see how the XGBoost algorithm is implemented here. I used XGBoost because motorcycle depreciation is highly non-linear. I also integrated Monotonic Constraints here to prevent the AI from illogically raising a bike's price if the age goes up. This script also contains the SHAP Explainability logic.
+
+Then, there is the scraper script. This is how I gathered all that data. It is a custom-built Python web scraper that ethically extracts live market data directly from popular vehicle marketplaces to keep the model updated.
+
+Finally, here is the FastAPI backend code in app dot py. This file acts as the bridge. It seamlessly connects the trained XGBoost model directly to the React dashboard you saw earlier, ensuring that all valuations and SHAP explanations are processed and sent to the user in real time.
+
+Thank you for watching this technical demonstration of the MotoVal architecture.
